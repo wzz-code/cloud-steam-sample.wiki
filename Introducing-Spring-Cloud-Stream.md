@@ -33,7 +33,7 @@ public interface Sink {
 
 `@Input`注解标识输入通道，接收到的消息通过该通道进入应用程序；`@Output` 注释标识输出通道，已发布的消息通过该通道离开应用程序。 `@Input` 和 `@Output` 注解可以使用通道名称作为参数；如果未提供名称，则将使用带注解的方法的名称。
 
-Spring Cloud Stream将为您创建一个接口的实现。您可以通过自动接线的应用程序中使用它，如下面的测试用例示例所示。
+Spring Cloud Stream将为您创建一个接口的实现。您可以通过自动注入的应用程序中使用它，如下面的测试用例示例所示。
 
 ```java
 @RunWith(SpringJUnit4ClassRunner.class)
