@@ -1,5 +1,3 @@
-## 主要概念
-
 Spring Cloud Stream提供了一些简化写消息驱动微服务应用程序的抽象和原语。本节概述以下内容：
 
 + Spring Cloud Stream的应用程序模型
@@ -21,3 +19,10 @@ Spring Cloud Stream应用程序由一个中间件中立的核心组成。应用�
 
 Spring Cloud Stream应用程序可以在IDE中以独立模式运行测试。要在生产环境中运行Spring Cloud Stream应用程序，可以使用Maven或Gradle提供的标准Spring Boot工具来创建可执行（或 “fat”）JAR。
 
+### 抽象绑定
+
+Spring Cloud Stream为 `Kafka` 和 `RabbitMQ` 提供了绑定的实现。Spring Cloud Stream还包括一个 [TestSupportBinder](https://github.com/spring-cloud/spring-cloud-stream/blob/master/spring-cloud-stream-test-support/src/main/java/org/springframework/cloud/stream/test/binder/TestSupportBinder.java)，它使一个通道保持未修改，以便测试可以与通道直接而可靠地断言接收到的内容。你可以使用可扩展的API来编写自己的Binder。
+
+Spring Cloud Stream使用Spring Boot进行配置，Binder抽象使Spring Cloud Stream应用程序能够灵活地连接到中间件。例如，部署者可以在运行时动态地选择通道连接到的目的地（例如，Kafka主题或RabbitMQ交换）。
+
+这种配置可以通过外部配置属性和Spring Boot支持的任何形式（包括应用程序参数，环境变量和 application.yml 或 application.properties 文件）提供。在
