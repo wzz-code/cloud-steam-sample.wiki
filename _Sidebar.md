@@ -1,4 +1,4 @@
 + [首页]()
 + [快速启动](Quick-Start)
-+ [第一部份 Spring Cloud Stream Core]()
-  + [引入Spring Cloud Stream]()
++ [Spring Cloud Stream Core](Part-I.-Spring-Cloud-Stream-Core)
+  + [引入Spring Cloud Stream](Introducing-Spring-Cloud-Stream)
