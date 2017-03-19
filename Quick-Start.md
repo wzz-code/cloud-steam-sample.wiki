@@ -20,7 +20,7 @@
     </dependency>
     <dependency>
         <groupId>org.springframework.cloud</groupId>
-        <artifactId>spring-cloud-starter-stream-kafka</artifactId>
+        <artifactId>spring-cloud-starter-stream-rabbit</artifactId>
     </dependency>
 </dependencies>
 ```
@@ -43,14 +43,14 @@ dependencyManagement {
 
 dependencies {
     compile 'org.springframework.cloud:spring-cloud-stream'
-    compile 'org.springframework.boot:spring-boot-starter-kafka'
-    compile 'org.springframework.cloud:spring-cloud-starter-stream-kafka'
+    compile 'org.springframework.boot:spring-boot-starter-rabbit'
+    compile 'org.springframework.cloud:spring-cloud-starter-stream-rabbit'
 }
 ```
 
 只要Spring Cloud Stream和Spring Cloud Stream binder在类路径上，任何带有 `@EnableBinding` 的Spring Boot应用程序都将绑定到总线提供的外部代理（例如 RabbitMQ 或 Kafka，取决于您选择的实现）。示例应用：
 
-转到 http://start.spring.io 并使用 `Stream Kafka` 依赖项创建一个项目。修改主类如下图所示：
+转到 http://start.spring.io 并使用 `Stream Rabbit` 依赖项创建一个项目。修改主类如下图所示：
 
 ```java
 @SpringBootApplication
@@ -70,4 +70,4 @@ public class StreamdemoApplication {
 }
 ```
 
-运行应用程序时，请确保Kafka正在运行。您可以使用Kafka提供的 `kafka-consloe-consumer.sh` 实用程序来监视在输出主题上发送的消息。
+运行应用程序时，请确保Rabbit正在运行。
