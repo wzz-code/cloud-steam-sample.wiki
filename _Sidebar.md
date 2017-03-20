@@ -1,5 +1,5 @@
-+ [首页](Home)
-+ [快速启动](Quick-Start)
++ [首页](首页)
++ [快速启动](快速启动)
 + [Spring Cloud Stream Core](Part-I.-Spring-Cloud-Stream-Core)
   + [引入Spring Cloud Stream](Introducing-Spring-Cloud-Stream)
   + [主要概念](Main-Concepts)
