@@ -62,3 +62,17 @@ Spring Cloud Stream通过消费者组的概念来建模这种行为。（Spring 
 > 匿名订阅是非持久性的。对于一些绑定实现（例如，RabbitMQ），可以具有非持久组订阅。
 
 通常，更好地将应用绑定到给定目的地时总是指定消费者组。当扩展Spring Cloud Stream应用程序时，必须为每个输入绑定指定一个使用者组。这会阻止应用程序的实例接收重复的消息（除非需要这种行为，这是不寻常的）。
+
+### 2.5 分区支持
+
+Spring Cloud Stream提供对给定应用程序的多个实例之间的数据分区的支持。在分区方案中，物理通信介质（例如，代理主题）被视为被构造成多个分区。一个或多个生产者应用程序实例向多个消费者应用程序实例发送数据，并确保由共同特征识别的数据由相同的消费者实例处理。
+
+Spring Cloud Stream提供了一种以统一方式实现分区处理用例的通用抽象。因此，无论代理本身是否被自然分区（例如，Kafka）或不是（例如，RabbitMQ），可以使用分区。
+
+##### 如图，Spring Cloud Stream分区
+
+![](http://docs.spring.io/spring-cloud-stream/docs/Brooklyn.SR3/reference/htmlsingle/images/SCSt-partitioning.png.pagespeed.ce.NeGVYo2JZr.png)
+
+分区是状态处理中的一个关键概念，其中出于性能或一致性原因，确保所有相关数据一起处理是关键的概念。例如，在时间窗口平均计算示例中，重要的是来自任何给定传感器的所有测量由相同的应用实例处理。
+
+> 要设置分区处理场景，必须同时配置数据生成和数据消耗端。
