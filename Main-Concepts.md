@@ -7,7 +7,7 @@ Spring Cloud Stream提供了一些简化写消息驱动微服务应用程序的�
 + 分区支持
 + 可挺拔API绑定
 
-### 应用程序模型
+### 2.1 应用程序模型
 
 Spring Cloud Stream应用程序由一个中间件中立的核心组成。应用程序通过由Spring Cloud Stream注入的输入和输出通道与外部世界通信。通道通过中间件特定的绑定器实现连接到外部代理。
 
@@ -15,11 +15,11 @@ Spring Cloud Stream应用程序由一个中间件中立的核心组成。应用�
 
 ![](http://docs.spring.io/spring-cloud-stream/docs/Brooklyn.SR3/reference/htmlsingle/images/SCSt-with-binder.png.pagespeed.ce.0I9JWV97tp.png)
 
-#### Fat JAR
+#### 2.1.1 Fat JAR
 
 Spring Cloud Stream应用程序可以在IDE中以独立模式运行测试。要在生产环境中运行Spring Cloud Stream应用程序，可以使用Maven或Gradle提供的标准Spring Boot工具来创建可执行（或 “fat”）JAR。
 
-### 抽象绑定
+### 2.2 抽象绑定
 
 Spring Cloud Stream为 `Kafka` 和 `RabbitMQ` 提供了绑定的实现。Spring Cloud Stream还包括一个 [TestSupportBinder](https://github.com/spring-cloud/spring-cloud-stream/blob/master/spring-cloud-stream-test-support/src/main/java/org/springframework/cloud/stream/test/binder/TestSupportBinder.java)，它使一个通道保持未修改，以便测试可以与通道直接而可靠地断言接收到的内容。你可以使用可扩展的API来编写自己的绑定器。
 
@@ -29,11 +29,11 @@ Spring Cloud Stream使用Spring Boot进行配置，Binder抽象使Spring Cloud S
 
 Spring Cloud Stream自动检测和使用classpath上找到的绑定。你可以使用相同的代码轻松使用不同类型的中间件：只需在构建时包含不同的绑定。对于更复杂的用例，您还可以使用应用程序打包多个绑定器，并选择绑定器，甚至是在运行时是否为不同的通道使用不同的绑定器。
 
-### 持久发布 - 订阅支持
+### 2.3 持久发布 - 订阅支持
 
 应用程序之间的通信遵循发布 - 订阅模型，其中通过共享主题来广播数据。这可以在下图中看到，其中显示了一组交互式Spring Cloud Stream应用程序的典型部署。
 
-如图，Spring Cloud Stream 发布 - 订阅
+##### 如图，Spring Cloud Stream 发布 - 订阅
 
 ![](http://docs.spring.io/spring-cloud-stream/docs/Brooklyn.SR3/reference/htmlsingle/images/SCSt-sensors.png.pagespeed.ce.XJysRlZ_Mq.png)
 
@@ -43,5 +43,16 @@ Spring Cloud Stream自动检测和使用classpath上找到的绑定。你可以�
 
 虽然发布 - 订阅消息传递的概念不是新的，但Spring Cloud Stream采取了额外的步骤，使其成为其应用程序模型的明智选择。
 
-### 消费者群体
+### 2.4 消费者群体
+
+虽然发布 - 订阅模型使通过共享主题连接应用程序变得容易，但是通过创建给定应用程序的多个实例来扩展的能力同样重要。当这样做时，应用程序的不同实例被旋转在竞争消费者关系中，其中只有一个实例期望处理给定消息。
+
+Spring Cloud Stream通过消费者组的概念来建模这种行为。（Spring Cloud Stream消息者组与Kafka消费者组类似，并受其启发）。每个用户绑定都可以使用 `spring.cloud.stream.bindings.<channelName>.group` 属性来指定组名。对于下图所示的消费者，此属性将设置为 `spring.cloud.stream.bindings.<channelName>.group=hdfsWrite` 或者 `spring.cloud.stream.bindings.<channelName>.group=average`。
+
+##### 如图，Spring Cloud Stream消费群体
+
+![](http://docs.spring.io/spring-cloud-stream/docs/Brooklyn.SR3/reference/htmlsingle/images/SCSt-groups.png.pagespeed.ce.qJGeeBFK7P.png)
+
+订阅给定目标的所有组都会收到已发布数据的副本，但每个组只有一个成员从该目标接收到给定的消息。默认情况下，当未指定组时，Spring Cloud Stream将应用程序分配给与所有其他使用者组处于发布 - 订阅关系中的匿名且独立的单成员使用者组。
+
 
