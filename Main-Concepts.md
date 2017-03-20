@@ -28,3 +28,20 @@ Spring Cloud Stream使用Spring Boot进行配置，Binder抽象使Spring Cloud S
 这种配置可以通过外部配置属性和Spring Boot支持的任何形式（包括应用程序参数，环境变量和 application.yml 或 application.properties 文件）提供。在之前的描述 [Introducing Spring Cloud Stream](Introducing-Spring-Cloud-Stream) 中，设置应用程序属性 `spring.cloud.stream.bindings.input.destination` 设置为 'raw-sensor-data'值，将导致其从原始 `raw-sensor-data` Kafka主题或从绑定到 `raw-sensor-data` RabbitMQ交换的队列读取。
 
 Spring Cloud Stream自动检测和使用classpath上找到的绑定。你可以使用相同的代码轻松使用不同类型的中间件：只需在构建时包含不同的绑定。对于更复杂的用例，您还可以使用应用程序打包多个绑定器，并选择绑定器，甚至是在运行时是否为不同的通道使用不同的绑定器。
+
+### 持久发布 - 订阅支持
+
+应用程序之间的通信遵循发布 - 订阅模型，其中通过共享主题来广播数据。这可以在下图中看到，其中显示了一组交互式Spring Cloud Stream应用程序的典型部署。
+
+如图，Spring Cloud Stream 发布 - 订阅
+
+![](http://docs.spring.io/spring-cloud-stream/docs/Brooklyn.SR3/reference/htmlsingle/images/SCSt-sensors.png.pagespeed.ce.XJysRlZ_Mq.png)
+
+由传感器报告给HTTP端点的数据被发送到名为 `raw-sensor-data` 的公共目的地。从目的地，它由计算时间窗口平均值的微服务应用程序和由将原始数据摄入HDFS的另一个微服务应用程序独立处理。为了处理数据，两个应用程序都将该主题声明为运行时的输入。
+
+发布 - 订阅通信模型降低了生产者和消费者的复杂性，并且允许将新应用添加到拓扑中而不中断现有流程。例如，在平均值计算应用程序的下游，您可以添加一个计算显示的监视的最高温度值的应用程序。然后，您可以添加另一个应用程序，解释相同的平均值流量以进行故障检测。通过共享主题而不是点对点队列进行所有通信，减少了微服务之间的耦合。
+
+虽然发布 - 订阅消息传递的概念不是新的，但Spring Cloud Stream采取了额外的步骤，使其成为其应用程序模型的明智选择。
+
+### 消费者群体
+
