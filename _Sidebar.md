@@ -3,7 +3,7 @@
 + [Spring Cloud Stream Core](Part-I.-Spring-Cloud-Stream-Core)
   + [引入Spring Cloud Stream](Introducing-Spring-Cloud-Stream)
   + [主要概念](Main-Concepts)
-  + [编程模型](Programming-Model)
+  + [编程模型](编程模型)
   + [绑定](Binders)
   + [配置选项](Configuration-Options)
   + [内容类型和转换](Content-Type-and-Transformation)
